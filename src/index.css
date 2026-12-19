@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-asphalt font-body text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid #b2cee6;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 font-display text-2xl font-extrabold tracking-wide transition-colors;
+  }
+  .btn-red {
+    @apply bg-brand text-white hover:bg-brand-light;
+  }
+  .btn-sky {
+    @apply bg-skyblue text-asphalt hover:bg-white;
+  }
+  .btn-outline {
+    @apply border-2 border-skyblue text-skyblue hover:bg-skyblue hover:text-asphalt;
+  }
+  .heading {
+    @apply font-display text-5xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl;
+  }
+  .field {
+    @apply w-full border border-line bg-asphalt px-4 py-3 text-base text-ink placeholder:text-mute/70 focus:border-skyblue;
+  }
+  .road-line {
+    height: 6px;
+    background: repeating-linear-gradient(90deg, #b2cee6 0 32px, transparent 32px 64px);
+  }
+}
